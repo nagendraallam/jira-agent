@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Team Activity Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="settings-wrapper">
+        <div class="settings-container">
+            <h1>Settings</h1>
+            <p class="settings-note">Connect at least one service to start using the chatbot</p>
+
+            <div class="settings-section">
+                <h2>JIRA Integration</h2>
+                <div id="jira-status" class="connection-status">Not connected</div>
+
+                <div id="jira-form" class="connection-form">
+                    <div class="input-group">
+                        <label for="jira-url">JIRA Base URL</label>
+                        <input type="url" id="jira-url" placeholder="https://yourcompany.atlassian.net" required>
+                        <span class="input-hint">Your JIRA instance URL</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="jira-email">JIRA Email</label>
+                        <input type="email" id="jira-email" placeholder="your.email@company.com" required>
+                        <span class="input-hint">Email associated with your JIRA account</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="jira-token">JIRA API Token</label>
+                        <input type="password" id="jira-token" placeholder="Enter your API token" required>
+                        <span class="input-hint">Generate at: <a href="https://id.atlassian.com/manage-profile/security/api-tokens" target="_blank">Atlassian API Tokens</a></span>
+                    </div>
+
+                    <button id="connect-jira-btn" class="primary-btn">Connect JIRA</button>
+                    <button id="disconnect-jira-btn" class="secondary-btn" style="display: none;">Disconnect JIRA</button>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h2>GitHub Integration</h2>
+                <div id="github-status" class="connection-status">Not connected</div>
+
+                <div id="github-form" class="connection-form">
+                    <div class="input-group">
+                        <label for="github-username">GitHub Username</label>
+                        <input type="text" id="github-username" placeholder="your-username">
+                        <span class="input-hint">Your GitHub username</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="github-token">GitHub Personal Access Token</label>
+                        <input type="password" id="github-token" placeholder="Enter your token" required>
+                        <span class="input-hint">Generate at: <a href="https://github.com/settings/tokens/new" target="_blank">GitHub Tokens</a> (Scopes: repo, read:user, read:org)</span>
+                    </div>
+
+                    <button id="connect-github-btn" class="primary-btn">Connect GitHub</button>
+                    <button id="disconnect-github-btn" class="secondary-btn" style="display: none;">Disconnect GitHub</button>
+                </div>
+            </div>
+
+            <div class="settings-actions">
+                <a href="/" class="secondary-btn">Back to Chat</a>
+            </div>
+
+            <div id="message" class="message"></div>
+        </div>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Activity Monitor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Team Activity Monitor</h1>
+            <p class="subtitle">Ask about your team members' activities on JIRA and GitHub</p>
+        </header>
+
+        <div class="chat-container">
+            <div id="chat-messages" class="chat-messages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        <p>Hello! I'm your Team Activity Assistant.</p>
+                        <p>Ask me questions like:</p>
+                        <ul>
+                            <li>"What is John working on these days?"</li>
+                            <li>"Show me Sarah's recent activity"</li>
+                            <li>"What has Mike committed this week?"</li>
+                            <li>"What JIRA tickets is Lisa working on?"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <form id="query-form">
+                    <input type="text" id="query-input" placeholder="Ask about a team member's activity..."
+                        autocomplete="off" required>
+                    <button type="submit" id="send-button">
+                        <span id="button-text">Send</span>
+                        <span id="button-loading" class="loading" style="display: none;">
+                            <span class="spinner"></span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+
+
+        <footer>
+            <div class="status-indicator">
+                <span class="status-dot" id="status-dot"></span>
+                <span id="status-text">Loading...</span>
+            </div>
+            <div class="footer-links">
+                <a href="/settings.html">Settings</a>
+                <a href="#" id="logout-link">Logout</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
